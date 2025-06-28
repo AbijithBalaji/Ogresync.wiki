@@ -36,244 +36,86 @@ If Smart Merge can't handle everything automatically:
 
 ## Conflict Resolution Window
 
-### Conflict Visualization
+When conflicts need your attention, Ogresync opens a simple window showing:
 
-**Three-Pane View**
-```
-┌─────────────────┬─────────────────┬─────────────────┐
-│   Local Version │   Base Version  │  Remote Version │
-├─────────────────┼─────────────────┼─────────────────┤
-│ Your changes    │ Original file   │ Remote changes  │
-│ highlighted     │ for reference   │ highlighted     │
-└─────────────────┴─────────────────┴─────────────────┘
-```
+**Left Side: Your Version**
+- Shows your changes
+- Highlights what you added/changed
 
-**Diff Highlighting**
-- Green: Added content
-- Red: Removed content
-- Yellow: Modified content
-- Blue: Moved content
+**Right Side: Their Version**  
+- Shows the other person's changes
+- Highlights what they added/changed
 
-**Metadata Display**
-- File modification timestamps
-- Author information (if available)
-- Change size and complexity metrics
+**Bottom: Merged Result**
+- Shows the final version after you make choices
+- Updates as you select which parts to keep
 
-### Resolution Options
+### Making Choices
+- Click sections to choose which version to keep
+- Green = keeping this part
+- Red = removing this part
+- Edit the merged result directly if needed
 
-**Option 1: Accept Local Changes**
-- Keeps your version
-- Discards remote changes
-- Creates backup of remote version
+## Tips for Avoiding Conflicts
 
-**Option 2: Accept Remote Changes**
-- Keeps remote version
-- Discards your changes
-- Creates backup of local version
+**Best Practices:**
+1. **Sync Often** - Don't let changes pile up
+2. **Communicate** - Let teammates know when you're editing shared files
+3. **Work on Different Files** - Avoid editing the same file simultaneously
+4. **Use Branches** - For major changes, create separate branches
 
-**Option 3: Manual Merge**
-- Opens advanced merge editor
-- Allows line-by-line selection
-- Enables custom content creation
+**Smart Editing:**
+- Edit different sections of the same file
+- Add comments about what you're changing
+- Make smaller, focused edits rather than big changes
 
-**Option 4: Create New File**
-- Preserves both versions
-- Creates timestamped copies
-- Allows post-resolution cleanup
+## What If Something Goes Wrong?
 
-### Advanced Merge Editor
+**Don't Panic!** Ogresync creates backups before making changes.
 
-**Line-by-Line Selection**
-- Click to select lines from either version
-- Drag to select ranges
-- Keyboard shortcuts for efficiency
+### Finding Backups
+Look in your synced folder for:
+- `_ogresync_backups/` folder
+- Files are named with timestamps
+- Multiple versions are kept
 
-**Custom Content Addition**
-- Type directly in the result pane
-- Combine and modify content
-- Add contextual notes about resolution
+### Restoring from Backup
+1. Find the backup file with the right timestamp
+2. Copy it back to your main folder
+3. Rename it to remove the backup timestamp
+4. Let Ogresync sync the restored version
 
-**Preview and Validation**
-- Real-time preview of merge result
-- Syntax highlighting for code blocks
-- Markdown rendering for formatted notes
+### Complete Reset
+If everything gets messed up:
+1. Stop Ogresync
+2. Copy your important files somewhere safe
+3. Delete the `.git` folder in your synced directory
+4. Run Ogresync setup again
+5. Copy your files back and let it sync
 
-## Conflict Resolution Strategies
+## Common Conflict Scenarios
 
-### By Content Type
+### Scenario 1: Different Sections
+**Problem:** You edit the top of a file, someone else edits the bottom
+**Solution:** Smart Merge usually handles this automatically
 
-**Daily Notes**
-- **Strategy:** Merge approach preferred
-- **Reasoning:** Usually additive content
-- **Automation:** High (timestamp-based)
+### Scenario 2: Same Paragraph
+**Problem:** Both people edit the same paragraph
+**Solution:** Review both versions and choose the best parts
 
-**Reference Notes**
-- **Strategy:** Careful manual review
-- **Reasoning:** Structural changes impact
-- **Automation:** Medium (content-based)
+### Scenario 3: File Deleted vs Modified
+**Problem:** You delete a file, someone else modifies it
+**Solution:** Choose whether to restore the file or keep it deleted
 
-**Templates**
-- **Strategy:** Manual resolution always
-- **Reasoning:** Affects multiple files
-- **Automation:** Low (user decision)
+### Scenario 4: Lots of Changes
+**Problem:** Many files have conflicts
+**Solution:** Take your time, handle them one by one
 
-**Attachments**
-- **Strategy:** Last-modified wins
-- **Reasoning:** Binary files can't merge
-- **Automation:** High (timestamp-based)
+## Getting Help
 
-### By Conflict Complexity
+**Still Confused?**
+- Check the [FAQ](FAQ) for quick answers
+- Look at [Troubleshooting](Troubleshooting) for common problems
+- Ask questions in the GitHub discussions
 
-**Simple Conflicts**
-- Non-overlapping changes
-- Clear timestamp differences
-- Single file modifications
-
-**Medium Conflicts**
-- Overlapping but non-contradictory changes
-- Multiple files with relationships
-- Structural modifications
-
-**Complex Conflicts**
-- Contradictory changes
-- Cross-file dependencies
-- Data integrity concerns
-
-### Best Practices
-
-**Preparation Strategies**
-- Sync frequently to minimize conflicts
-- Use descriptive commit messages
-- Coordinate with team members on shared vaults
-
-**Resolution Principles**
-- When in doubt, preserve both versions
-- Document resolution reasoning
-- Test resolved files immediately
-
-**Post-Resolution Actions**
-- Verify note functionality
-- Update linked references if needed
-- Communicate changes to team members
-
-## Conflict Prevention
-
-### Workflow Optimization
-
-**Sync Timing**
-- Sync before major editing sessions
-- Set automatic sync intervals
-- Use manual sync for critical changes
-
-**Collaboration Patterns**
-- Assign ownership of specific notes
-- Use branching for experimental changes
-- Establish editing time windows
-
-**Technical Measures**
-- Enable file locking for critical documents
-- Use atomic commits for related changes
-- Monitor sync status regularly
-
-### Early Warning System
-
-**Conflict Prediction**
-- Ogresync analyzes edit patterns
-- Warns about potential conflicts
-- Suggests optimal sync timing
-
-**Risk Assessment**
-- Identifies high-conflict files
-- Monitors editing velocity
-- Provides collaboration insights
-
-## Troubleshooting Conflict Resolution
-
-### Common Issues
-
-**Resolution Failures**
-- **Cause:** Corrupted conflict markers
-- **Solution:** Use manual file recovery
-- **Prevention:** Regular backup verification
-
-**Infinite Conflict Loops**
-- **Cause:** Timestamp synchronization issues
-- **Solution:** Manual timestamp correction
-- **Prevention:** System clock synchronization
-
-**Lost Resolution History**
-- **Cause:** Configuration file corruption
-- **Solution:** Restore from backup
-- **Prevention:** Automated config backups
-
-### Recovery Procedures
-
-**Emergency Recovery**
-1. Access conflict backup directory
-2. Identify affected files
-3. Manually restore preferred versions
-4. Restart Ogresync with clean state
-
-**Conflict History Analysis**
-1. Review resolution logs
-2. Identify patterns and trends
-3. Adjust automation settings
-4. Improve prevention strategies
-
-## Advanced Configuration
-
-### Customizing Resolution Behavior
-
-**File-Specific Rules**
-```ini
-# config/conflict_rules.ini
-[rules]
-*.template = always_ask
-daily/*.md = timestamp_priority
-reference/*.md = manual_review
-attachments/* = last_modified_wins
-```
-
-**Automation Thresholds**
-- Timestamp tolerance: 5 minutes (default)
-- Size difference threshold: 10% (default)
-- Conflict complexity scoring: Medium (default)
-
-### Integration with External Tools
-
-**IDE Integration**
-- VS Code conflict resolution
-- Vim diff mode support
-- Custom merge tool configuration
-
-**Team Collaboration**
-- Slack/Discord notifications
-- Email conflict summaries
-- Shared resolution logs
-
-## Conflict Resolution Metrics
-
-### Performance Tracking
-
-**Resolution Statistics**
-- Automatic resolution rate
-- Average resolution time
-- User satisfaction ratings
-
-**Conflict Trends**
-- Peak conflict times
-- Most problematic files
-- Resolution success rates
-
-### Optimization Insights
-
-**Workflow Improvements**
-- Suggested sync intervals
-- Collaboration pattern analysis
-- Automation tuning recommendations
-
----
-
-**Master conflict resolution** to ensure seamless collaboration and data integrity across all your devices and team members. The two-stage system provides the perfect balance of automation and control.
-
-**Next:** Explore [Technical Documentation](Technical-Documentation) for advanced configuration options.
+**Remember:** Conflicts are normal when multiple people work on the same files. Ogresync makes them safe and easy to handle!
