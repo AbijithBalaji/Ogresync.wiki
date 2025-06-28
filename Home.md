@@ -1,7 +1,7 @@
 # Welcome to the Ogresync Wiki
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/AbijithBalaji/ogresync/main/assets/new_logo_1_Transparent.png" alt="Ogresync Logo" width="120">
+  <img src="https://raw.githubusercontent.com/AbijithBalaji/ogresync/main/assets/new_logo_1.png" alt="Ogresync Logo" width="120">
   
   **Professional Obsidian-GitHub Sync Tool**
 </div>
