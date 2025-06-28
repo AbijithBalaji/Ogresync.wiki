@@ -6,7 +6,7 @@ Complete walkthrough of Ogresync's 11-step setup wizard with detailed explanatio
 
 The setup wizard runs automatically on first launch and guides you through connecting your Obsidian vault to GitHub. No Git knowledge required!
 
-## 🏁 Getting Started
+##  Getting Started
 
 ### When Setup Runs
 - **First time** you launch Ogresync
@@ -19,7 +19,7 @@ The setup wizard runs automatically on first launch and guides you through conne
 - **GitHub account** (free account works)
 - **Vault folder** (existing or new)
 
-## 📋 The 11 Steps
+##  The 11 Steps
 
 ### Phase 1: Environment Verification
 
@@ -160,7 +160,7 @@ The setup wizard runs automatically on first launch and guides you through conne
 - Creates initial GitHub content
 - Your notes become the foundation
 
-##### Scenario D: Both Have Files ⚔️
+##### Scenario D: Both Have Files 
 **This triggers the enhanced conflict resolution system!**
 
 **What happens:**
@@ -193,7 +193,7 @@ The setup wizard runs automatically on first launch and guides you through conne
 - Switches from setup mode to sync mode
 - Shows success confirmation
 
-## 🎯 After Setup Completion
+##  After Setup Completion
 
 ### What Changes
 - **Setup mode ends** - Wizard won't run again
@@ -229,7 +229,7 @@ For team collaboration:
 2. **Others clone the repository** first
 3. **Then run Ogresync setup** with existing folder
 
-## 🚨 Common Setup Issues
+##  Common Setup Issues
 
 ### Obsidian Not Found
 **Symptoms:** Step 1 fails to find Obsidian
@@ -259,7 +259,7 @@ For team collaboration:
 - Manually review conflicts later
 - Or choose "Keep Remote" if you want fresh start
 
-## 💡 Setup Best Practices
+##  Setup Best Practices
 
 ### Before Starting
 1. **Backup your vault** manually (just in case)
