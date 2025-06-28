@@ -2,7 +2,7 @@
 
 Welcome to the comprehensive documentation for **Ogresync** - a professional-grade open source desktop application that seamlessly synchronizes your Obsidian notes across devices using GitHub.
 
-## 📚 Quick Navigation
+##  Quick Navigation
 
 ### For Users
 - **[User Guide](User-Guide)** - Complete guide for end users
@@ -19,7 +19,7 @@ Welcome to the comprehensive documentation for **Ogresync** - a professional-gra
 - **[API Reference](API-Reference)** - Code documentation
 - **[Contributing Guide](Contributing-to-Wiki)** - How to improve documentation
 
-## 🚀 What is Ogresync?
+##  What is Ogresync?
 
 Ogresync transforms how you sync Obsidian notes by:
 
@@ -29,7 +29,7 @@ Ogresync transforms how you sync Obsidian notes by:
 - **Offline Support** - No constant internet required
 - **Cross-Platform** - Windows, Linux (macOS coming soon)
 
-## 🎯 Core Workflow
+##  Core Workflow
 
 **This changes everything about how you use Obsidian:**
 
@@ -40,7 +40,7 @@ Ogresync transforms how you sync Obsidian notes by:
 5. **Close Obsidian** - Ogresync handles post-sync automatically
 6. **Perfect sync** - Changes committed and pushed to GitHub
 
-## 🔧 Key Features
+##  Key Features
 
 ### Two-Stage Conflict Resolution
 - **Stage 1:** Choose strategy (Smart Merge, Keep Local, Keep Remote)
@@ -57,14 +57,14 @@ Ogresync transforms how you sync Obsidian notes by:
 - **Non-destructive** - All git history always preserved
 - **Recovery ready** - Can rollback to any previous state
 
-## 📖 Getting Started
+##  Getting Started
 
 1. **[Download](https://github.com/AbijithBalaji/ogresync/releases)** for your platform
 2. **Install prerequisites:** Obsidian and Git
 3. **Run setup wizard** - 11 guided steps
 4. **Start syncing** - Launch Ogresync instead of Obsidian
 
-## 🆘 Need Help?
+##  Need Help?
 
 - **New to Ogresync?** Start with the **[User Guide](User-Guide)**
 - **Setup problems?** Check **[Setup Wizard Guide](Setup-Wizard-Guide)**
