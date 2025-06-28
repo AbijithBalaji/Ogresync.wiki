@@ -53,15 +53,19 @@ Ans: Immediately when you save files, plus every few minutes as a backup.
 ## Problem Questions
 
 **Q: What if I accidentally delete something important?**
+
 Ans: Check the `_ogresync_backups` folder in your synced directory. Everything gets backed up before changes.
 
 **Q: What happens if I have no internet?**
+
 Ans: Ogresync keeps working locally and syncs when your connection returns.
 
 **Q: Can I undo changes?**
+
 Ans: Yes! Use the backup system or check your repository's history on GitHub.
 
 **Q: What if two people edit the same file?**
+
 Ans: Ogresync will help you merge the changes or choose which version to keep.
 
 ## Still have questions?
