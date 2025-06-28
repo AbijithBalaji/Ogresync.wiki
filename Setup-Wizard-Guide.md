@@ -1,283 +1,97 @@
 # Setup Wizard Guide
 
-Complete walkthrough of Ogresync's 11-step setup wizard with detailed explanations for each phase.
+The setup wizard makes it easy to get Ogresync running, even if you've never used Git before.
 
-## Overview
+## Before You Start
 
-The setup wizard runs automatically on first launch and guides you through connecting your Obsidian vault to GitHub. No Git knowledge required!
+**Required Software:**
+- **Git** - Download from [git-scm.com](https://git-scm.com/downloads)
+- **GitHub Account** - Sign up free at [github.com](https://github.com)
 
-##  Getting Started
+**Recommended:**
+- Create a **private repository** on GitHub for your files (keeps them secure)
 
-### When Setup Runs
-- **First time** you launch Ogresync
-- **After deleting** configuration file
-- **When configuration** is corrupted
+## Step-by-Step Setup
 
-### What You'll Need
-- **Obsidian** already installed
-- **Git** installed on your system
-- **GitHub account** (free account works)
-- **Vault folder** (existing or new)
+### Step 1: Choose Your Folder
+- Pick the folder you want to keep synced
+- Can be an existing folder with files, or create a new empty one
+- This folder will be connected to your GitHub repository
 
-##  The 11 Steps
+### Step 2: Git Setup
+- Ogresync checks if Git is installed
+- If not found, install Git and restart the setup
+- Git handles the actual file syncing behind the scenes
 
-### Phase 1: Environment Verification
+### Step 3: Repository Connection
+**Option A: New Repository**
+- Ogresync can create a new repository on GitHub for you
+- Just provide your GitHub username and a name for the repository
 
-#### Step 1: Obsidian Checkup
-**What it does:** Verifies Obsidian installation
+**Option B: Existing Repository**
+- Provide the URL of your existing GitHub repository
+- Format: `https://github.com/username/repository-name.git`
 
-**What you see:**
-- Automatic detection of Obsidian installation
-- Path verification and testing
-- Manual path selection if needed
+### Step 4: GitHub Authentication
+You'll need a Personal Access Token (like a password for apps):
 
-**If it fails:**
-- Click "Browse" to manually select Obsidian
-- **Windows:** Usually in `C:\Users\[username]\AppData\Local\Obsidian\`
-- **Linux:** Check `/opt/`, `/usr/bin/`, or snap/flatpak locations
+1. Go to GitHub → Settings → Developer Settings → Personal Access Tokens
+2. Click "Generate new token"
+3. Give it a name like "Ogresync"
+4. Select permissions: `repo` (for private repos) or `public_repo` (for public repos)
+5. Copy the token and paste it into Ogresync
 
-#### Step 2: Git Check
-**What it does:** Ensures Git is properly installed
+### Step 5: Initial Sync
+- If both your folder and repository have files, Ogresync will help merge them
+- Creates a backup before making any changes
+- May ask you to resolve conflicts if files overlap
 
-**What you see:**
-- Git version detection
-- Installation verification
-- Configuration check
+### Step 6: Complete!
+- Ogresync saves your settings
+- Starts monitoring your folder automatically
+- Look for the Ogresync icon in your system tray
 
-**If it fails:**
-- Download Git from [git-scm.com](https://git-scm.com)
-- Install with default settings
-- Restart Ogresync after installation
+## Common Setup Issues
 
-### Phase 2: Repository Initialization
+**"Git not found"**
+- Install Git from [git-scm.com](https://git-scm.com/downloads)
+- Restart your computer after installing
+- Run Ogresync setup again
 
-#### Step 3: Choose Vault
-**What it does:** Selects your Obsidian vault folder
+**"Can't connect to repository"**
+- Check the repository URL is correct
+- Make sure your GitHub token has the right permissions
+- Verify your internet connection
 
-**Your options:**
-- **Use existing vault** - Select folder with your notes
-- **Create new vault** - Start fresh
-- **Browse for folder** - Manual selection
+**"Permission denied"**
+- Your GitHub token might not have repo access
+- Create a new token with `repo` permissions
+- Make sure the repository exists and you own it
 
-**Best practices:**
-- Choose folder with your important notes
-- Ensure you have write permissions
-- Avoid system folders or special locations
+**Files not merging properly**
+- Don't worry! Ogresync creates backups first
+- Check the `_ogresync_backups` folder in your synced directory
+- You can manually copy files if needed
 
-#### Step 4: Initialize Git
-**What it does:** Sets up Git repository in your vault
+## After Setup
 
-**What happens:**
-- `git init` in your vault folder
-- Initial commit creation
-- Basic Git configuration
-- README file creation if needed
+Once setup is complete:
+- Ogresync runs automatically when you start your computer
+- Files sync within seconds of saving
+- Check the system tray icon to see sync status
+- Right-click the icon for options and settings
 
-**Automatic features:**
-- Handles empty vaults gracefully
-- Creates placeholder content if needed
-- Sets up proper Git ignore patterns
+## Need to Change Settings?
 
-### Phase 3: GitHub Integration
-
-#### Step 5: SSH Key Setup
-**What it does:** Creates secure connection to GitHub
-
-**The process:**
-1. **Checks for existing SSH keys**
-2. **Generates new ones if needed**
-3. **Displays public key for copying**
-4. **Provides GitHub instructions**
-
-**Your action required:**
-1. **Copy the SSH public key** (click "Copy to Clipboard")
-2. **Go to GitHub.com** → Settings → SSH Keys
-3. **Add new SSH key** and paste the copied key
-4. **Give it a name** like "Ogresync-[Your-Computer]"
-
-**Troubleshooting:**
-- If copy fails, manually select and copy the key text
-- GitHub SSH key page: https://github.com/settings/keys
-- Use a descriptive title for the key
-
-#### Step 6: Known Hosts
-**What it does:** Adds GitHub to trusted hosts
-
-**What happens:**
-- Adds GitHub's server fingerprint
-- Prevents SSH security warnings
-- Ensures smooth authentication
-
-**Usually automatic:** This step typically completes without user action.
-
-#### Step 7: Test SSH
-**What it does:** Verifies GitHub connection works
-
-**What you see:**
-- Connection test to GitHub
-- Authentication verification
-- Success confirmation
-
-**If it fails:**
-- **Double-check** SSH key was added to GitHub
-- **Wait a moment** - GitHub sometimes takes time to activate keys
-- **Try again** - Click "Retry Test"
-
-### Phase 4: Repository Synchronization
-
-#### Step 8: GitHub Repository
-**What it does:** Links your vault to GitHub repository
-
-**You need to provide:**
-- **Repository URL** in format: `git@github.com:username/repo-name.git`
-- Example: `git@github.com:john/my-notes.git`
-
-**Creating a repository:**
-1. **Go to GitHub.com**
-2. **Click "New Repository"**
-3. **Choose a name** (like `obsidian-notes`)
-4. **Make it private** (recommended for personal notes)
-5. **Don't initialize** with README (Ogresync handles this)
-6. **Copy the SSH URL** from the created repository
-
-#### Step 9: Repository Sync ⭐ **Most Important Step**
-**What it does:** Intelligently merges local and remote content
-
-**Four scenarios handled:**
-
-##### Scenario A: Both Empty
-- Creates initial README
-- Sets up basic structure
-- Ready for first sync
-
-##### Scenario B: Local Empty, Remote Has Files
-- Simple download from GitHub
-- Your vault gets populated
-- No conflicts possible
-
-##### Scenario C: Local Has Files, Remote Empty
-- Uploads your existing notes
-- Creates initial GitHub content
-- Your notes become the foundation
-
-##### Scenario D: Both Have Files 
-**This triggers the enhanced conflict resolution system!**
-
-**What happens:**
-1. **Conflict analysis** - Ogresync compares both repositories
-2. **If no conflicts** - Automatic merge
-3. **If conflicts exist** - Two-stage resolution launches
-
-**The two-stage system:**
-- **Stage 1:** Choose overall strategy
-  - Smart Merge (recommended)
-  - Keep Local (your files win)
-  - Keep Remote (GitHub files win)
-- **Stage 2:** File-by-file resolution (if needed)
-
-#### Step 10: Final Sync
-**What it does:** Completes the synchronization
-
-**What happens:**
-- Applies your chosen conflict resolution
-- Ensures everything is properly synced
-- Verifies all files are committed
-- Tests push/pull operations
-
-#### Step 11: Complete Setup
-**What it does:** Finalizes configuration
-
-**What happens:**
-- Saves all settings to configuration file
-- Sets up Ogresync for daily use
-- Switches from setup mode to sync mode
-- Shows success confirmation
-
-##  After Setup Completion
-
-### What Changes
-- **Setup mode ends** - Wizard won't run again
-- **Sync mode begins** - Normal daily workflow starts
-- **Configuration saved** - Settings stored permanently
-
-### First Sync
-After setup, when you launch Ogresync:
-1. **It runs the normal sync workflow**
-2. **Opens Obsidian automatically**
-3. **Your vault is ready for editing**
-
-## 🔧 Advanced Setup Options
-
-### Re-running Setup
 To run setup again:
-1. **Find configuration file:**
-   - Windows: `%APPDATA%\Ogresync\config.txt`
-   - Linux: `~/.config/ogresync/config.txt`
-2. **Delete the file**
-3. **Restart Ogresync**
-4. **Setup wizard runs automatically**
+1. Close Ogresync completely
+2. Delete the config file:
+   - Windows: `%APPDATA%\Ogresync\config.json`
+   - Linux: `~/.config/ogresync/config.json`
+3. Restart Ogresync
 
-### Multiple Vaults
-For multiple Obsidian vaults:
-1. **Use separate folders** for each vault
-2. **Run setup separately** for each
-3. **Use different GitHub repositories**
+## Still Need Help?
 
-### Team Setup
-For team collaboration:
-1. **One person runs initial setup**
-2. **Others clone the repository** first
-3. **Then run Ogresync setup** with existing folder
-
-##  Common Setup Issues
-
-### Obsidian Not Found
-**Symptoms:** Step 1 fails to find Obsidian
-**Solution:** Manually browse to Obsidian executable
-
-### Git Not Installed
-**Symptoms:** Step 2 fails with "command not found"
-**Solution:** Install Git from git-scm.com, restart computer
-
-### SSH Key Problems
-**Symptoms:** Step 7 SSH test fails
-**Solutions:**
-- Verify key was added to GitHub
-- Check GitHub email matches Git email
-- Wait a few minutes and retry
-
-### Repository URL Wrong
-**Symptoms:** Step 8 fails to connect
-**Solution:** 
-- Use SSH format: `git@github.com:user/repo.git`
-- Not HTTPS format: `https://github.com/user/repo.git`
-
-### Conflict Resolution Overwhelming
-**Symptoms:** Too many conflicts in Step 9
-**Strategy:**
-- Choose "Keep Local" to preserve your files
-- Manually review conflicts later
-- Or choose "Keep Remote" if you want fresh start
-
-##  Setup Best Practices
-
-### Before Starting
-1. **Backup your vault** manually (just in case)
-2. **Ensure Obsidian works** on its own
-3. **Have GitHub repository** ready or know how to create one
-
-### During Setup
-1. **Read each step carefully** before clicking Next
-2. **Don't rush** - setup is crucial for daily workflow
-3. **Choose meaningful names** for SSH keys and repositories
-4. **Make repositories private** for personal notes
-
-### After Setup
-1. **Test the workflow** by launching Ogresync
-2. **Make a small edit** to verify sync works
-3. **Check GitHub** to confirm files are uploaded
-4. **Set up on second device** if needed
-
----
-
-**Next Steps:** Once setup is complete, check out the [User Guide](User-Guide) for daily workflow, or the [Conflict Resolution Guide](Conflict-Resolution-Guide) if you encountered conflicts during setup.
+- [User Guide](User-Guide) - How to use Ogresync daily
+- [Troubleshooting](Troubleshooting) - Fix common problems
+- [FAQ](FAQ) - Quick answers to common questions
